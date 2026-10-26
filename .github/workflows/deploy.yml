@@ -31,13 +31,19 @@ jobs:
 
       - name: Build and Push API Image
         run: |
-          docker build -t us-central1-docker.pkg.dev/job-pipeline-prod-jgj99/job-pipeline/api:latest .
-          docker push us-central1-docker.pkg.dev/job-pipeline-prod-jgj99/job-pipeline/api:latest
+          docker build -t us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/job-pipeline/api:latest .
+          docker push us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/job-pipeline/api:latest
 
       - name: Deploy to Cloud Run
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
         run: |
+          if [ -z "$API_KEY" ]; then
+            echo "Error: API_KEY secret is required for Cloud Run deployment."
+            exit 1
+          fi
           gcloud run deploy job-pipeline-api \
-            --image us-central1-docker.pkg.dev/job-pipeline-prod-jgj99/job-pipeline/api:latest \
+            --image us-central1-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/job-pipeline/api:latest \
             --region us-central1 \
             --platform managed \
             --allow-unauthenticated \

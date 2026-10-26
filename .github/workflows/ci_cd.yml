@@ -47,7 +47,8 @@ jobs:
           REDIS_URL: redis://localhost:6379/0
           OPENAI_API_KEY: sk-dummy-key-for-tests
           GEMINI_API_KEY: dummy-gemini-key
-          API_KEY: personal-secret-key-123
+          API_KEY: test-api-key
+          TEAL_API_KEY: test-teal-key
         run: |
           pytest
 

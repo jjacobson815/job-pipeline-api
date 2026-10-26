@@ -8,15 +8,26 @@ settings for deterministic, network-free testing.
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from typing import Any
 from unittest.mock import AsyncMock
+
+# ---------------------------------------------------------------------------
+# Test environment isolation — dummy environment variables before any app imports
+# ---------------------------------------------------------------------------
+os.environ["API_KEY"] = "test-api-key"
+os.environ["TEAL_API_KEY"] = "test-teal-key"
+os.environ["OPENAI_API_KEY"] = "sk-test-key"
+os.environ["REDIS_URL"] = "redis://localhost:6379/0"
 
 import httpx
 import pytest
 import pytest_asyncio
 
-from app.core.config import Settings
+from app.core.config import Settings, get_settings
+
+get_settings.cache_clear()
 from app.domains.job_ingestion.models import JobBoardSource, ScrapeTarget
 from app.domains.llm_analysis.models import AnalysisKind, AnalysisRequest
 from app.domains.teal_sync.models import TealApplicationStatus, TealJobPayload
@@ -30,6 +41,7 @@ from app.domains.teal_sync.models import TealApplicationStatus, TealJobPayload
 def mock_settings() -> Settings:
     """Return a Settings instance with safe test defaults."""
     return Settings(
+        api_key="test-api-key",
         teal_api_key="test-teal-key-0123456789",
         openai_api_key="test-openai-key-0123456789",
         redis_url="redis://localhost:6379/15",
