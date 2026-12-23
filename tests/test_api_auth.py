@@ -89,8 +89,15 @@ def test_api_endpoints_reject_without_token(auth_client: TestClient):
         assert "Not authenticated" in resp.text or "credentials" in resp.text
 
 
-def test_api_endpoints_accept_valid_token(auth_client: TestClient, jwt_token: str):
+def test_api_endpoints_accept_valid_token(
+    auth_client: TestClient, jwt_token: str, tmp_path, monkeypatch
+):
     """Endpoints should accept requests that provide the correct Bearer token."""
+    # The real app/data/jobs.txt is private and untracked, so supply a stand-in.
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "jobs.txt").write_text("Sample job", encoding="utf-8")
+    monkeypatch.setattr("app.main.__file__", str(tmp_path / "main.py"))
+
     headers = {"Authorization": f"Bearer {jwt_token}"}
     
     # Check workers status
@@ -104,7 +111,7 @@ def test_api_endpoints_accept_valid_token(auth_client: TestClient, jwt_token: st
 
     resp = auth_client.get("/api/v1/profile/jobs", headers=headers)
     assert resp.status_code == status.HTTP_200_OK
-    assert "jobs_text" in resp.json()
+    assert resp.json()["jobs_text"] == "Sample job"
 
 
 def test_api_endpoints_reject_invalid_token(auth_client: TestClient):
