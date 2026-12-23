@@ -38,15 +38,15 @@ class Settings(BaseSettings):
         min_length=8,
         description="Shared secret API key to authenticate requests via X-API-Key header.",
     )
-    teal_api_key: str = Field(
-        ...,
+    teal_api_key: str | None = Field(
+        default=None,
         min_length=10,
-        description="API key for the Teal job-tracking platform.",
+        description="Optional API key for the Teal job-tracking platform.",
     )
-    openai_api_key: str = Field(
-        ...,
+    openai_api_key: str | None = Field(
+        default=None,
         min_length=10,
-        description="API key for OpenAI chat-completion and embedding calls.",
+        description="Optional API key for OpenAI chat-completion and embedding calls.",
     )
     gemini_api_key: str | None = Field(
         default=None,
