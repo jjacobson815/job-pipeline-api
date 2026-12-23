@@ -76,7 +76,9 @@ jobs:
   deploy:
     name: Deploy to Google Cloud Run
     needs: test
-    if: github.ref == 'refs/heads/master' && success()
+    # Deploys are paused. To turn them back on, set the repository variable
+    # DEPLOY_ENABLED to true (Settings > Secrets and variables > Actions > Variables).
+    if: github.ref == 'refs/heads/master' && vars.DEPLOY_ENABLED == 'true' && success()
     runs-on: ubuntu-latest
 
     steps:

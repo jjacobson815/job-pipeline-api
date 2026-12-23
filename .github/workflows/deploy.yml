@@ -11,6 +11,9 @@ permissions:
 jobs:
   deploy:
     name: Deploy to Google Cloud Run
+    # Deploys are paused. To turn them back on, set the repository variable
+    # DEPLOY_ENABLED to true (Settings > Secrets and variables > Actions > Variables).
+    if: vars.DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
 
     steps:
