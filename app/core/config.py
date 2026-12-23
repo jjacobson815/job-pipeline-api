@@ -34,19 +34,19 @@ class Settings(BaseSettings):
 
     # --- API Keys ---
     api_key: str = Field(
-        default="personal-secret-key-123",
+        ...,
         min_length=8,
         description="Shared secret API key to authenticate requests via X-API-Key header.",
     )
-    teal_api_key: str = Field(
-        default="your-teal-api-key-here",
+    teal_api_key: str | None = Field(
+        default=None,
         min_length=10,
-        description="API key for the Teal job-tracking platform.",
+        description="Optional API key for the Teal job-tracking platform.",
     )
-    openai_api_key: str = Field(
-        default="sk-your-openai-key-here",
+    openai_api_key: str | None = Field(
+        default=None,
         min_length=10,
-        description="API key for OpenAI chat-completion and embedding calls.",
+        description="Optional API key for OpenAI chat-completion and embedding calls.",
     )
     gemini_api_key: str | None = Field(
         default=None,
